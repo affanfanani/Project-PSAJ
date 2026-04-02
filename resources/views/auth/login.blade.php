@@ -1,0 +1,63 @@
+@extends('layouts.app')
+
+@section('title', 'Login')
+
+@section('content')
+
+<div class="flex flex-col md:flex-row min-h-screen bg-gray-100">
+
+    <!-- FORM LOGIN -->
+    <div class="md:w-1/2 flex items-center justify-center px-6 md:px-16 py-12">
+        <div class="w-full max-w-md">
+
+            <h1 class="text-2xl md:text-3xl font-semibold text-teal-900 mb-8 text-center">
+                Login Peserta Didik
+            </h1>
+
+            <form method="POST" action="/login">
+                @csrf
+                <input type="hidden" name="type" value="admin">
+
+                <div class="mb-4">
+                    <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
+                        <ion-icon name="person-outline" class="text-teal-900 mr-3"></ion-icon>
+                        <input type="text" name="email" placeholder="Username"
+                            class="bg-transparent outline-none w-full text-sm">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
+                        <ion-icon name="lock-closed-outline" class="text-teal-900 mr-3"></ion-icon>
+                        <input type="password" name="password" placeholder="Password"
+                            class="bg-transparent outline-none w-full text-sm">
+                    </div>
+                </div>
+
+                <button class="w-full bg-teal-900 text-white py-3 rounded-lg font-medium hover:bg-teal-800 transition">
+                    Login
+                </button>
+            </form>
+
+            <div class="flex flex-col md:flex-row justify-between items-center mt-6 gap-2 md:gap-0 text-center md:text-left">
+                <p class="text-sm text-gray-600">
+                    Belum Punya Akun?
+                    <a href="/register" class="text-teal-900 font-medium">Daftar Akun</a>
+                </p>
+
+                <a href="/login-admin" class="text-sm text-teal-900 font-medium">
+                    Login Admin
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="md:w-1/2 h-64 md:h-auto">
+        <img src="{{ asset('images/bg.jpg') }}" 
+             class="w-full h-full object-cover">
+    </div>
+
+</div>
+
+@endsection
