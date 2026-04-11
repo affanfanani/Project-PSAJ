@@ -37,20 +37,20 @@ return request()->is($path)
 
             <nav class="mt-4 space-y-2 px-3 text-sm">
 
-                <a href="/admin"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('admin') }}">
+                <a href="/admin/dashboard"
+                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('admin/dashboard') }}">
                     <ion-icon name="home-outline"></ion-icon>
                     Dashboard
                 </a>
-
+                
                 <a href="/admin/verifadmin"
                     class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('admin/verifadmin') }}">
                     <ion-icon name="newspaper-outline"></ion-icon>
                     Verifikasi Siswa
                 </a>
 
-                <a href="/admin/permohonan"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('profile') }}">
+                <a href="/admin/permoadmin"
+                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('admin/permoadmin') }}">
                     <ion-icon name="albums-outline"></ion-icon>
                     Permintaan Pengajuan
                 </a>
@@ -58,15 +58,17 @@ return request()->is($path)
             </nav>
         </div>
 
-        <div class="p-4 border-t border-teal-800">
-            <a href="/logout"
-                class="flex items-center justify-center gap-2 bg-red-500 py-2 rounded-lg text-sm">
-                <ion-icon name="log-out-outline"></ion-icon>
-                Keluar
-            </a>
-            <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
-        </div>
+       <div class="p-4 border-t border-teal-800">
+    <form action="/logout" method="POST">
+        @csrf
+        <button type="submit"
+            class="w-full flex items-center gap-4 bg-red-500 px-3 py-2 rounded-lg hover:bg-red-500 text-left">
+            <ion-icon name="log-out-outline"></ion-icon>
+            Logout
+        </button>
+    </form>
 
-    </aside>
+    <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
+</div>
 
 </div>

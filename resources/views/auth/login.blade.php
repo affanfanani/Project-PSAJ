@@ -4,6 +4,11 @@
 
 @section('content')
 
+@if(session('verif'))
+<div class="alert alert-error">
+{{ session('verif') }}
+</div>
+@endif
 <div class="flex flex-col md:flex-row min-h-screen bg-gray-100">
 
     <!-- FORM LOGIN -->
@@ -19,20 +24,31 @@
                 <input type="hidden" name="type" value="admin">
 
                 <div class="mb-4">
-                    <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
-                        <ion-icon name="person-outline" class="text-teal-900 mr-3"></ion-icon>
-                        <input type="text" name="email" placeholder="Username"
-                            class="bg-transparent outline-none w-full text-sm">
+                        <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
+                            <ion-icon name="person-outline" class="text-teal-900 mr-3"></ion-icon>
+                            <label for="email" class="sr-only"></label>
+                            <input type="email" id="email" name="email"
+                                placeholder="Masukkan Email"
+                                value="{{ old('email') }}" class="bg-transparent outline-none w-full text-sm">
+                        </div>
+                        @error('email')
+                            <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+                        @enderror
                     </div>
-                </div>
 
-                <div class="mb-6">
-                    <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
-                        <ion-icon name="lock-closed-outline" class="text-teal-900 mr-3"></ion-icon>
-                        <input type="password" name="password" placeholder="Password"
-                            class="bg-transparent outline-none w-full text-sm">
+
+                <div class="mb-4">
+                        <div class="flex items-center bg-gray-200 rounded-lg px-4 py-3">
+                            <ion-icon name="lock-closed-outline" class="text-teal-900 mr-3"></ion-icon>
+                            <label for="password" class="sr-only"></label>
+                            <input type="password" id="password" name="password"
+                                placeholder="Buat Password"
+                                class="bg-transparent outline-none w-full text-sm">
+                        </div>
+                        @error('password')
+                            <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
+                        @enderror
                     </div>
-                </div>
 
                 <button class="w-full bg-teal-900 text-white py-3 rounded-lg font-medium hover:bg-teal-800 transition">
                     Login
@@ -45,9 +61,6 @@
                     <a href="/register" class="text-teal-900 font-medium">Daftar Akun</a>
                 </p>
 
-                <a href="/login-admin" class="text-sm text-teal-900 font-medium">
-                    Login Admin
-                </a>
             </div>
 
         </div>

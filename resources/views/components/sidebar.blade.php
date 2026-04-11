@@ -43,11 +43,11 @@
                     Dashboard
                 </a>
 
-                <a href="/permohonan"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('permohonan*') }}">
-                    <ion-icon name="folder-open-outline"></ion-icon>
-                    Permohonan Saya
-                </a>
+             <a href="/permohonan"
+    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('permohonan') }}">
+    <ion-icon name="folder-open-outline"></ion-icon>
+    Permohonan Saya
+</a>
 
                 <a href="/profile"
                     class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('profile') }}">
@@ -59,16 +59,16 @@
         </div>
 
         
-        <div class="p-4 border-t border-teal-800">
-            <a href="/logout"
-               class="flex items-center justify-center gap-2 bg-red-500 py-2 rounded-lg text-sm">
-                <ion-icon name="log-out-outline"></ion-icon>
-                Keluar
-            </a>
-            <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
+       <div class="p-4 border-t border-teal-800">
+    <form action="/logout" method="POST">
+        @csrf
+        <button type="submit"
+            class="w-full flex items-center gap-4 bg-red-500 px-3 py-2 rounded-lg hover:bg-red-500 text-left">
+            <ion-icon name="log-out-outline"></ion-icon>
+            Logout
+        </button>
+    </form>
 
-        </div>
-
-    </aside>
-
+    <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
+</div>
 </div>

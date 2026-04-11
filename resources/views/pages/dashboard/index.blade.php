@@ -3,14 +3,6 @@
 
 @section('content')
 
-@php
-$data = $data ?? [
-    ['jenis' => 'Legalisir Ijazah', 'tanggal' => '2026-10-12', 'status' => 'diproses'],
-    ['jenis' => 'Surat Aktif Kuliah', 'tanggal' => '2026-10-10', 'status' => 'ditolak'],
-    ['jenis' => 'Surat Keterangan Lulus', 'tanggal' => '2026-10-08', 'status' => 'selesai'],
-];
-@endphp
-
 <div class="min-h-screen bg-gray-100 relative">
 
     @include('components.sidebar')
@@ -20,7 +12,7 @@ $data = $data ?? [
 
         <!-- TITLE -->
         <h1 class="text-xl md:text-3xl text-center font-semibold mb-2">
-            Halo, Selamat Pagi {{ $user ?? 'User' }}!
+            Halo, Selamat Datang {{ auth()->user()->name }}!
         </h1>
 
         <p class="text-gray-500 text-center mb-6 text-sm md:text-base">
@@ -35,15 +27,15 @@ $data = $data ?? [
                     <ion-icon name="time-outline"></ion-icon>
                 </div>
                 <p class="text-gray-500 text-sm">Sedang diproses</p>
-                <h2 class="text-xl md:text-2xl font-bold">{{ $proses ?? 5 }}</h2>
+                <h2 class="text-xl md:text-2xl font-bold">{{ $proses }}</h2>
             </div>
 
             <div class="bg-white p-4 md:p-5 rounded-xl shadow-sm">
-                <div class="mb-2 text-blue-400 text-lg md:text-xl">
-                    <ion-icon name="cube-outline"></ion-icon>
+                <div class="mb-2 text-red-400 text-lg md:text-xl">
+                    <ion-icon name="close-circle-outline"></ion-icon>
                 </div>
-                <p class="text-gray-500 text-sm">Siap Diambil</p>
-                <h2 class="text-xl md:text-2xl font-bold">{{ $siap ?? 5 }}</h2>
+                <p class="text-gray-500 text-sm">Ditolak</p>
+                <h2 class="text-xl md:text-2xl font-bold">{{ $ditolak }}</h2>
             </div>
 
             <div class="bg-white p-4 md:p-5 rounded-xl shadow-sm">
@@ -51,7 +43,7 @@ $data = $data ?? [
                     <ion-icon name="checkmark-circle-outline"></ion-icon>
                 </div>
                 <p class="text-gray-500 text-sm">Selesai</p>
-                <h2 class="text-xl md:text-2xl font-bold">{{ $selesai ?? 5 }}</h2>
+                <h2 class="text-xl md:text-2xl font-bold">{{ $selesai }}</h2>
             </div>
 
         </div>
@@ -74,27 +66,25 @@ $data = $data ?? [
                 <!-- BODY -->
                 <tbody class="divide-y text-sm">
 
-                    @foreach ($data as $index => $item)
+                    @forelse ($data as $item)
                     <tr class="hover:bg-gray-50 transition">
 
-                        <!-- NO -->
-                        <td class="py-4">{{ $index + 1 }}</td>
+                        <td class="py-4">{{ $loop->iteration }}</td>
 
-                        <!-- JENIS -->
-                        <td>{{ $item['jenis'] }}</td>
-
-                        <!-- TANGGAL -->
                         <td>
-                            {{ \Carbon\Carbon::parse($item['tanggal'])->translatedFormat('d F Y') }}
+                            {{ strtoupper(str_replace('_', ' ', $item->jenis_surat)) }}
                         </td>
 
-                        <!-- STATUS -->
                         <td>
-                            @if ($item['status'] == 'diproses')
+                            {{ \Carbon\Carbon::parse($item->created_at)->translatedFormat('d F Y') }}
+                        </td>
+
+                        <td>
+                            @if ($item->status == 'diproses')
                                 <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">
                                     Diproses
                                 </span>
-                            @elseif ($item['status'] == 'ditolak')
+                            @elseif ($item->status == 'ditolak')
                                 <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs">
                                     Ditolak
                                 </span>
@@ -105,8 +95,14 @@ $data = $data ?? [
                             @endif
                         </td>
 
+                        @empty
                     </tr>
-                    @endforeach
+                    <tr>
+                        <td colspan="4" class="py-4 text-gray-500">
+                            Belum ada data permohonan
+                        </td>
+                    </tr>
+                    @endforelse
 
                 </tbody>
 

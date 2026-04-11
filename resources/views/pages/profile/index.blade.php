@@ -18,21 +18,21 @@
         <div class="max-w-6xl mx-auto space-y-6">
             <div class="bg-white p-6 rounded-xl shadow-sm border flex items-center gap-5">
 
-                    <img src="{{ asset('images/bg.jpg') }}" 
+                    <img src="{{ asset('images/profil.jpg') }}" 
                      class="w-20 h-20 rounded-lg object-cover">
 
                 
                 <div>
                     <h3 class="text-lg font-semibold text-gray-800">
-                        {{ $nama ?? 'Dewa Maulana RIIZZ' }}
+                    {{ auth()->user()->nama }}
                     </h3>
 
                     <p class="text-sm text-gray-500">
-                        Kelas : {{ $kelas ?? 'XII RPL 2' }}
+                      {{ auth()->user()->email }}
                     </p>
 
                     <span class="inline-block mt-2 px-3 py-1 text-xs rounded-full bg-green-100 text-green-600">
-                        Siswa Aktif
+                        {{ auth()->user()->status}}
                     </span>
                 </div>
 
@@ -50,21 +50,14 @@
                     <div>
                         <p class="text-gray-400 text-xs mb-1">Username</p>
                         <p class="font-medium text-gray-800">
-                            {{ $username ?? 'Dewa Maulana RIZZ' }}
+                               {{ auth()->user()->nama }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-gray-400 text-xs mb-1">Status</p>
                         <p class="font-medium text-gray-800">
-                            Active Student
-                        </p>
-                    </div>
-
-                    <div>
-                        <p class="text-gray-400 text-xs mb-1">(Kelas)</p>
-                        <p class="font-medium text-gray-800">
-                            {{ $kelas ?? 'XII RPL 3' }}
+                            {{ auth()->user()->status}}
                         </p>
                     </div>
 

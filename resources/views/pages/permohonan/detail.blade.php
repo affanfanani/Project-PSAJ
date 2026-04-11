@@ -28,33 +28,48 @@
 
                 <div class="flex items-center justify-between text-xs text-center">
 
-                    <div class="flex flex-col items-center flex-1">
-                        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-green-600 text-white">
-                            <ion-icon name="checkmark-outline"></ion-icon>
-                        </div>
-                        <p class="mt-1 text-green-600 font-medium">Terkirim</p>
-                    </div>
+                    <!-- TERKIRIM -->
+    <div class="flex flex-col items-center flex-1">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full 
+            {{ in_array($data->status, ['pending','proses','selesai']) ? 'bg-green-600 text-white' : 'bg-gray-300 text-white' }}">
+            <ion-icon name="checkmark-outline"></ion-icon>
+        </div>
+        <p class="mt-1 font-medium 
+            {{ in_array($data->status, ['pending','proses','selesai']) ? 'text-green-600' : 'text-gray-400' }}">
+            Terkirim
+        </p>
+    </div>
 
                     <div class="flex-1 h-[2px] bg-gray-200"></div>
 
-                    <div class="flex flex-col items-center flex-1">
-                        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white">
-                            <ion-icon name="hourglass-outline"></ion-icon>
-                        </div>
-                        <p class="mt-1 text-blue-500 font-medium">Proses</p>
-                    </div>
+    <!-- PROSES -->
+    <div class="flex flex-col items-center flex-1">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full 
+            {{ in_array($data->status, ['proses','selesai']) ? 'bg-blue-500 text-white' : 'bg-gray-300 text-white' }}">
+            <ion-icon name="hourglass-outline"></ion-icon>
+        </div>
+        <p class="mt-1 font-medium 
+            {{ in_array($data->status, ['proses','selesai']) ? 'text-blue-500' : 'text-gray-400' }}">
+            Proses
+        </p>
+    </div>
 
                     
-                    <div class="flex-1 h-[2px] bg-gray-200"></div>
+                  <div class="flex-1 h-[2px] bg-gray-200"></div>
 
-                    <div class="flex flex-col items-center flex-1">
-                        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-300 text-white">
-                            <ion-icon name="checkmark-done-outline"></ion-icon>
-                        </div>
-                        <p class="mt-1 text-gray-400">Selesai</p>
-                    </div>
+    <!-- SELESAI -->
+    <div class="flex flex-col items-center flex-1">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full 
+            {{ $data->status == 'selesai' ? 'bg-green-600 text-white' : 'bg-gray-300 text-white' }}">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+        </div>
+        <p class="mt-1 
+            {{ $data->status == 'selesai' ? 'text-green-600 font-medium' : 'text-gray-400' }}">
+            Selesai
+        </p>
+    </div>
 
-                </div>
+</div>
 
             </div>
 
@@ -69,29 +84,29 @@
 
                         <div>
                             <p class="text-gray-400 text-xs">Nama Lengkap</p>
-                            <p class="font-medium">{{ request('nama') }}</p>
+                            <p class="font-medium">{{ $data->nama }}</p>
                         </div>
 
                         <div>
                             <p class="text-gray-400 text-xs">NISN</p>
-                            <p class="font-medium">{{ request('nisn') }}</p>
+                            <p class="font-medium">{{ $data->nisn }}</p>
                         </div>
 
                         <div>
-                            <p class="text-gray-400 text-xs">Kelas / Status</p>
-                            <p class="font-medium">{{ request('kelas') }}</p>
+                            <p class="text-gray-400 text-xs">Email</p>
+                            <p class="font-medium">{{ $data->email }}</p>
                         </div>
 
                         <div>
                             <p class="text-gray-400 text-xs">Jenis Surat</p>
                             <p class="font-medium uppercase">
-                                {{ str_replace('_', ' ', request('jenis_surat')) }}
+                                {{ str_replace('_', ' ', $data->jenis_surat) }}
                             </p>
                         </div>
 
                         <div>
                             <p class="text-gray-400 text-xs">Alasan Permohonan</p>
-                            <p class="font-medium">{{ request('alasan') }}</p>
+                            <p class="font-medium">{{ $data->alasan }}</p>
                         </div>
 
                     </div>
