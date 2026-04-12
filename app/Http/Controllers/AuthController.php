@@ -13,34 +13,34 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         // ✅ VALIDASI
-                    $request->validate([
-                'nama' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email',
-                'password' => 'required|min:6',
-                'status' => 'required',
-                'file_permohonan' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048'
+        $request->validate([
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6',
+            'status' => 'required',
+            'file_permohonan' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048'
         ]);
 
         // HANDLE FILE
         $filePath = null;
 
-       if ($request->hasFile('file_permohonan')) {
-        $filePath = $request->file('file_permohonan')->store('permohonan', 'public');
-    }
+        if ($request->hasFile('file_permohonan')) {
+            $filePath = $request->file('file_permohonan')->store('permohonan', 'public');
+        }
 
         //  FIX: SAMAKAN FIELD DATABASE
-            User::create([
-                'nama' => $request->nama, // sesuaikan DB
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-                'status' => $request->status,
-                'file_permohonan' => $filePath,
-                'role' => 'user'
+        User::create([
+            'nama' => $request->nama, // sesuaikan DB
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'status' => $request->status,
+            'file_permohonan' => $filePath,
+            'role' => 'user'
         ]);
 
 
-       return redirect('/login')->with('success', 'Menunggu persetujuan admin');
-}
+        return redirect('/login')->with('success', 'Menunggu persetujuan admin');
+    }
 
     // 🔥 LOGIN
     public function login(Request $request)
@@ -54,19 +54,19 @@ class AuthController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        if (! $user) {
+        if (!$user) {
             return back()->with('error', 'Email / password salah');
         }
 
         $stored = $user->password;
-        $is_verified = false;
+        $verif = false;
 
         // Try to verify using the framework hasher when possible.
         try {
             // If the stored value looks like a common hash prefix, attempt Hash::check
             if (str_starts_with($stored, '$2y$') || str_starts_with($stored, '$2a$') || str_starts_with($stored, '$argon') || str_starts_with($stored, '$argon2')) {
                 if (Hash::check($password, $stored)) {
-                    $is_verified = true;
+                    $verif = true;
                 }
             } else {
                 // possible legacy/plaintext password: compare raw and rehash on success
@@ -74,7 +74,7 @@ class AuthController extends Controller
                     // rehash into current driver
                     $user->password = Hash::make($password);
                     $user->save();
-                    $is_verified = true;
+                    $verif = true;
                 }
             }
         } catch (\Throwable $e) {
@@ -82,26 +82,26 @@ class AuthController extends Controller
             if (hash_equals((string) $stored, (string) $password)) {
                 $user->password = Hash::make($password);
                 $user->save();
-                $is_verified = true;
+                $verif = true;
             }
         }
 
-     if (!Hash::check($password, $user->password)) {
-    return back()->with('error', 'Email / password salah');
-}
+        if (!Hash::check($password, $user->password)) {
+            return back()->with('error', 'Email / password salah');
+        }
 
-Auth::login($user);
-$request->session()->regenerate();
+        Auth::login($user);
+        $request->session()->regenerate();
 
         // CEK STATUS
-        if ($user->is_verified == 0) {
+        if ($user->verif == 0) {
             Auth::logout();
             return back()->with('verif', 'Akun belum di ACC admin');
         }
 
         // ROLE REDIRECT
         if ($user->role === 'admin') {
-           return redirect()->intended('/admin/dashboard');
+            return redirect()->intended('/admin/dashboard');
         }
 
         return redirect('/dashboard');

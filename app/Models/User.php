@@ -16,7 +16,8 @@ class User extends Authenticatable
         'status',
         'file_permohonan',
         'role',
-        'status'
+        'status',
+        'verif'
     ];
 
     protected $hidden = [

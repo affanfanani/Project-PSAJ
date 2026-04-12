@@ -18,8 +18,8 @@ class PengajuanController extends Controller
     // Untuk admin (detail permohonan)
     public function showAdmin($id)
     {
-        $pengajuan = Pengajuan::with('user')->findOrFail($id);
-        return view('admin.permoadmin.detail', compact('pengajuan'));
+        $berkas = Berkas::with('pengajuan')->findOrFail($id);
+        return view('admin.permoadmin.detail', compact('berkas'));
     }
 
     // 🔥 INDEX (LIST DATA USER)

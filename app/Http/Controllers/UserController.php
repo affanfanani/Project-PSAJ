@@ -26,7 +26,7 @@ class UserController extends Controller
             ->count();
 
         $selesai = Pengajuan::where('user_id', $userId)
-            ->where('status', 'selesai')
+            ->where('status', 'disetujui')
             ->count();
 
         return view('pages.dashboard.index', compact(

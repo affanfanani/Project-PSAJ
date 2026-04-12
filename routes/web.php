@@ -12,6 +12,8 @@ use App\Http\Controllers\BerkasController;
 | AUTH VIEW & PROCESS
 |--------------------------------------------------------------------------|
 */
+
+Route::view('/', 'auth.login')->name('login');
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register');
 
@@ -51,24 +53,23 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // user management
     Route::get('/users', [AdminController::class, 'users']);
-    Route::put('/approve/{id}', [AdminController::class, 'approveUser']);
-    Route::delete('/reject/{id}', [AdminController::class, 'rejectUser']);
 
     // verifikasi admin
     Route::get('/verifadmin', [AdminController::class, 'verifAdmin'])->name('admin.verifikasi');
-    
+
     Route::get('/identitas/{id}', [AdminController::class, 'identitas'])->name('admin.identitas');
     // verifikasi actions (approve/reject) via POST
-    Route::post('/verifadmin/{id}/approve', [AdminController::class, 'approveUser'])->name('verifadmin.approve');
+    Route::put('/verifadmin/{id}', [AdminController::class, 'approveUser'])->name('verifadmin.approve');
 
-    Route::post('/verifadmin/{id}/reject', [AdminController::class, 'rejectUser'])->name('verifadmin.reject');
+    Route::delete('/verifadmin/{id}', [AdminController::class, 'rejectUser'])->name('verifadmin.reject');
 
     // ADMIN PERMOHONAN
     Route::get('/permoadmin', [PengajuanController::class, 'indexAdmin'])->name('permoadmin.permohonan');
     Route::get('/permoadmin/{id}', [PengajuanController::class, 'showAdmin'])->name('permoadmin.detail');
 
     // update status permohonan admin
-    Route::post('/permoadmin/{id}/status', [AdminController::class, 'updateStatus'])->name('permoadmin.updateStatus');
+    Route::put('/permoadmin/{id}/approve', [AdminController::class, 'updateStatus'])->name('permoadmin.updateStatus');
+    Route::put('/permoadmin/{id}/reject', [AdminController::class, 'rejectStatus'])->name('permoadmin.rejectStatus');
 
     // serve user berkas (preview & download) through controller to avoid direct public file access issues
     Route::get('/berkas/user/{id}', [AdminController::class, 'viewBerkas'])->name('admin.berkas.view');

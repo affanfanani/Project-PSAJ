@@ -12,60 +12,60 @@ class AdminController extends Controller
 {
     // 🔥 DASHBOARD
     public function dashboard()
-{
-    $user = auth()->user()->nama;
+    {
+        $user = auth()->user()->nama;
 
-    // 🔥 PENGAJUAN
-    $totalPengajuan = \App\Models\Pengajuan::count();
-    $proses = \App\Models\Pengajuan::where('status', 'pending')->count();
-    $selesai = \App\Models\Pengajuan::where('status', 'disetujui')->count();
-    $ditolak = \App\Models\Pengajuan::where('status', 'ditolak')->count();
+        // 🔥 PENGAJUAN
+        $totalPengajuan = \App\Models\Pengajuan::count();
+        $proses = \App\Models\Pengajuan::where('status', 'diproses')->count();
+        $selesai = \App\Models\Pengajuan::where('status', 'disetujui')->count();
+        $ditolak = \App\Models\Pengajuan::where('status', 'ditolak')->count();
 
-    // 🔥 USER (VERIFIKASI)
-    $totalUser = \App\Models\User::where('role', 'user')->count();
-    $pendingUser = \App\Models\User::where('status', 'pending')->count();
-    $aktifUser = \App\Models\User::where('status', 'aktif')->count();
+        // 🔥 USER (VERIFIKASI)
+        $totalUser = \App\Models\User::where('role', 'user')->count();
+        $pendingUser = \App\Models\User::where('status', 'pending')->count();
+        $aktifUser = \App\Models\User::where('status', 'aktif')->count();
 
-    // 🔥 DATA TABLE
-    $pengajuan = \App\Models\Pengajuan::with('user')->latest()->take(5)->get();
-    $verif = \App\Models\User::where('role', 'user')->latest()->take(5)->get();
+        // 🔥 DATA TABLE
+        $pengajuan = \App\Models\Pengajuan::with('user')->latest()->take(5)->get();
+        $verif = \App\Models\User::where('role', 'user')->latest()->take(5)->get();
 
-    return view('admin.dashboard.index', compact(
-        'user',
-        'totalPengajuan',
-        'proses',
-        'selesai',
-        'ditolak',
-        'totalUser',
-        'pendingUser',
-        'aktifUser',
-        'pengajuan',
-        'verif'
-    ));
-}
-
-public function verifikasi(Request $request)
-{
-    $query = \App\Models\User::where('role', 'user');
-
-    if ($request->search) {
-        $query->where('nama', 'like', '%' . $request->search . '%');
+        return view('admin.dashboard.index', compact(
+            'user',
+            'totalPengajuan',
+            'proses',
+            'selesai',
+            'ditolak',
+            'totalUser',
+            'pendingUser',
+            'aktifUser',
+            'pengajuan',
+            'verif'
+        ));
     }
 
-    if ($request->date) {
-        $query->whereDate('created_at', $request->date);
+    public function verifikasi(Request $request)
+    {
+        $query = \App\Models\User::where('role', 'user');
+
+        if ($request->search) {
+            $query->where('nama', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->date) {
+            $query->whereDate('created_at', $request->date);
+        }
+
+        $users = $query->latest()->get();
+
+        return view('admin.verifadmin.verif', compact('users'));
     }
-
-    $users = $query->latest()->get();
-
-    return view('admin.verifadmin.verif', compact('users'));
-}
     // 🔥 LIST USER (UNTUK APPROVAL)
     public function users()
     {
         $users = User::where('role', 'user')
-                    ->latest()
-                    ->get();
+            ->latest()
+            ->get();
 
         return view('admin.index', compact('users'));
     }
@@ -75,9 +75,8 @@ public function verifikasi(Request $request)
     public function approveUser($id)
     {
         $user = User::findOrFail($id);
-
         $user->update([
-            'is_verified' => 1
+            'verif' => true
         ]);
 
         return back()->with('success', 'User berhasil diaktifkan');
@@ -88,14 +87,11 @@ public function verifikasi(Request $request)
     public function rejectUser($id)
     {
         $user = User::findOrFail($id);
-        $user->update([
-            // use enum value matching migrations
-            'is_verified' => 0
-        ]);
+        $user->delete();
 
-        return back()->with('success', 'User ditolak');
+        return redirect('/admin/verifadmin')->with('success', 'User dihapus');
     }
-// verif admin
+    // verif admin
     public function verifAdmin(Request $request)
     {
         $query = \App\Models\User::where('role', 'user');
@@ -113,15 +109,15 @@ public function verifikasi(Request $request)
         return view('admin.verifadmin.verif', compact('users'));
     }
 
-// identitas admin
-public function identitas($id)
-{
+    // identitas admin
+    public function identitas($id)
+    {
 
-    // ambil pengajuan milik user
-    $user = User::where('id', $id)->firstOrFail();
+        // ambil pengajuan milik user
+        $user = User::where('id', $id)->firstOrFail();
 
-    return view('admin.verifadmin.identitas', compact('user'));
-}
+        return view('admin.verifadmin.identitas', compact('user'));
+    }
 
     /**
      * Stream or display the user's uploaded berkas inline (image/pdf) if possible.
@@ -139,13 +135,17 @@ public function identitas($id)
 
         $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
         $map = [
-            'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
             'pdf' => 'application/pdf'
         ];
 
         $mime = $map[$ext] ?? 'application/octet-stream';
 
-        $inline = in_array($ext, ['jpg','jpeg','png','gif','webp','pdf']);
+        $inline = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf']);
 
         return response()->stream(function () use ($disk, $path) {
             $stream = Storage::disk($disk)->readStream($path);
@@ -202,13 +202,17 @@ public function identitas($id)
 
         $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
         $map = [
-            'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
             'pdf' => 'application/pdf'
         ];
 
         $mime = $map[$ext] ?? 'application/octet-stream';
 
-        $inline = in_array($ext, ['jpg','jpeg','png','gif','webp','pdf']);
+        $inline = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf']);
 
         return response()->stream(function () use ($disk, $path) {
             $stream = Storage::disk($disk)->readStream($path);
@@ -246,47 +250,54 @@ public function identitas($id)
     }
     // 🔥 LIST PENGAJUAN
     public function register(Request $request)
-{
-    $request->validate([
-        'nama' => 'required',
-        'email' => 'required|email|unique:users,email',
-        'password' => 'required',
-        'status' => 'required',
-        'file_permohonan' => 'required|file|mimes:jpg,png,pdf|max:2048'
-    ]);
-    // HANDLE FILE
-    if ($request->hasFile('file_permohonan')) {
-        $filePath = $request->file('file_permohonan')->store('dokumen', 'public');
-    } else {
-        $filePath = null;
-    }
-
-    User::create([
-        'name' => $request->nama,
-        'email' => $request->email,
-        'password' => bcrypt($request->password),
-        'status' => $request->status,
-        'file_permohonan' => $filePath,
-        'role' => 'user'
-    ]);
-
-    return redirect('/login')->with('success', 'Registrasi berhasil');
-}
-
-    // 🔥 UPDATE STATUS PENGAJUAN (APPROVE / REJECT)
-    public function updateStatus(Request $request, $id)
     {
         $request->validate([
-            'action' => 'required|in:approve,reject'
+            'nama' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required',
+            'status' => 'required',
+            'file_permohonan' => 'required|file|mimes:jpg,png,pdf|max:2048'
         ]);
+        // HANDLE FILE
+        if ($request->hasFile('file_permohonan')) {
+            $filePath = $request->file('file_permohonan')->store('dokumen', 'public');
+        } else {
+            $filePath = null;
+        }
+
+        User::create([
+            'name' => $request->nama,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+            'status' => $request->status,
+            'file_permohonan' => $filePath,
+            'role' => 'user'
+        ]);
+
+        return redirect('/login')->with('success', 'Registrasi berhasil');
+    }
+
+    // 🔥 UPDATE STATUS PENGAJUAN (APPROVE / REJECT)
+    public function updateStatus($id)
+    {
 
         $pengajuan = Pengajuan::findOrFail($id);
 
-        if ($request->action === 'approve') {
-            $pengajuan->update(['status' => 'disetujui']);
-        } else {
-            $pengajuan->update(['status' => 'ditolak']);
-        }
+        $pengajuan->update([
+            'status' => 'disetujui'
+        ]);
+
+        return back()->with('success', 'Status permohonan diperbarui');
+    }
+
+    public function rejectStatus($id)
+    {
+
+        $pengajuan = Pengajuan::findOrFail($id);
+
+        $pengajuan->update([
+            'status' => 'ditolak'
+        ]);
 
         return back()->with('success', 'Status permohonan diperbarui');
     }

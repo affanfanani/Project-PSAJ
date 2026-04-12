@@ -19,9 +19,9 @@ return new class extends Migration
 
     // TAMBAHAN PENTING
     $table->enum('role', ['admin', 'user'])->default('user');
-    $table->enum('status', ['Aktif', 'Tidak Aktif'])->default('Tidak Aktif');
+    $table->enum('status', ['aktif', 'nonaktif'])->default('Nonaktif');
     $table->string('file_permohonan');
-    $table->boolean('is_verified')->default(false);
+    $table->boolean('verif')->default(false);
 
     $table->rememberToken();
     $table->timestamps();
