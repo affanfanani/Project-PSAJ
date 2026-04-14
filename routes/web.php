@@ -38,7 +38,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/permohonan/create', [PengajuanController::class, 'create'])->name('permohonan.create');
     Route::post('/permohonan', [PengajuanController::class, 'store'])->name('permohonan.store');
     Route::get('/permohonan/{id}', [PengajuanController::class, 'show'])->name('permohonan.detail');
-
     Route::get('/berkas/{id}', [BerkasController::class, 'show']);
 });
 

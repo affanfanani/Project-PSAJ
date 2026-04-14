@@ -94,7 +94,7 @@ class AdminController extends Controller
     // verif admin
     public function verifAdmin(Request $request)
     {
-        $query = \App\Models\User::where('role', 'user');
+        $query = \App\Models\User::where('role', 'user')->where('verif', 0);
 
         if ($request->search) {
             $query->where('nama', 'like', '%' . $request->search . '%');
@@ -277,12 +277,15 @@ class AdminController extends Controller
         return redirect('/login')->with('success', 'Registrasi berhasil');
     }
 
-    // 🔥 UPDATE STATUS PENGAJUAN (APPROVE / REJECT)
-    public function updateStatus($id)
+    // 🔥 UPDATE STATUS PENGAJUAN (APPROVE / REJECT)public function updateStatus(Request $request, $id)
+    public function updateStatus(Request $request, $id)
     {
-
         $pengajuan = Pengajuan::findOrFail($id);
-
+        if ($request->catatan_admin) {
+            $pengajuan->update([
+                'catatan_admin' => $request->catatan_admin
+            ]);
+        }
         $pengajuan->update([
             'status' => 'disetujui'
         ]);
@@ -290,11 +293,15 @@ class AdminController extends Controller
         return back()->with('success', 'Status permohonan diperbarui');
     }
 
-    public function rejectStatus($id)
-    {
-
+    public function rejectStatus(Request $request, $id)
+        {
         $pengajuan = Pengajuan::findOrFail($id);
 
+        if ($request->catatan_admin) {
+            $pengajuan->update([
+                'catatan_admin' => $request->catatan_admin
+            ]);
+        }
         $pengajuan->update([
             'status' => 'ditolak'
         ]);

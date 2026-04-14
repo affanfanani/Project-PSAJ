@@ -18,9 +18,11 @@ class PengajuanController extends Controller
     // Untuk admin (detail permohonan)
     public function showAdmin($id)
     {
-        $berkas = Berkas::with('pengajuan')->findOrFail($id);
-        return view('admin.permoadmin.detail', compact('berkas'));
+        $pengajuan = Pengajuan::with('user')->findOrFail($id);
+        $berkas = Berkas::where('pengajuan_id', $id)->firstOrFail();
+        return view('admin.permoadmin.detail', compact('pengajuan', 'berkas'));
     }
+
 
     // 🔥 INDEX (LIST DATA USER)
     public function index(Request $request)
@@ -61,7 +63,6 @@ class PengajuanController extends Controller
             'user_id' => auth()->id(),
             'nama' => $request->nama,
             'nisn' => $request->nisn,
-            'email' => $request->email,
             'jenis_surat' => $request->jenis_surat,
             'alasan' => $request->alasan,
             'status' => 'diproses'
@@ -83,9 +84,9 @@ class PengajuanController extends Controller
     }
 
     // 🔥 DETAIL USER
-    public function show($id)
+  public function show($id)
     {
-        $data = Pengajuan::findOrFail($id);
-        return view('pages.permohonan.detail', compact('data'));
+        $berkas = Berkas::with('pengajuan')->findOrFail($id);
+        return view('pages.permohonan.detail', compact('berkas'));
     }
 }

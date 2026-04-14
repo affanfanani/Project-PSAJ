@@ -20,25 +20,39 @@
 
             {{-- CARD --}}
             <div class="grid grid-cols-3 md:grid-cols-4 gap-4 md:gap-5 mb-8">
+
                 <div class="bg-white p-4 rounded-xl shadow-sm">
+                    <div class="mb-2 text-yellow-500 text-xl">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </div>
                     <p class="text-gray-500 text-sm">Total Pengajuan</p>
                     <h2 class="text-2xl font-bold">{{ $totalPengajuan }}</h2>
                 </div>
 
                 <div class="bg-white p-4 rounded-xl shadow-sm">
+                    <div class="mb-2 text-blue-400 text-xl">
+                        <ion-icon name="construct-outline"></ion-icon>
+                    </div>
                     <p class="text-gray-500 text-sm">Pengajuan Diproses</p>
                     <h2 class="text-2xl font-bold">{{ $proses }}</h2>
                 </div>
 
                 <div class="bg-white p-4 rounded-xl shadow-sm">
+                    <div class="mb-2 text-green-500 text-xl">
+                        <ion-icon name="checkmark-circle-outline"></ion-icon>
+                    </div>
                     <p class="text-gray-500 text-sm">Pengajuan Selesai</p>
                     <h2 class="text-2xl font-bold">{{ $selesai }}</h2>
                 </div>
 
                 <div class="bg-white p-4 rounded-xl shadow-sm">
+                    <div class="mb-2 text-red-500 text-xl">
+                        <ion-icon name="close-circle-outline"></ion-icon>
+                    </div>
                     <p class="text-gray-500 text-sm">Pengajuan Ditolak</p>
                     <h2 class="text-2xl font-bold">{{ $ditolak }}</h2>
                 </div>
+
             </div>
 
             {{-- TABEL PENGAJUAN --}}
@@ -54,7 +68,7 @@
                         <tr class="bg-gray-100 text-gray-600 text-sm">
                             <th class="py-3">No</th>
                             <th>Nama</th>
-                            <th>Jenis</th>
+                            <th>Jenis Surat</th>
                             <th>Tanggal</th>
                             <th>Status</th>
                         </tr>
@@ -68,7 +82,7 @@
 
                                 <td>{{ $item->user->nama }}</td>
 
-                                <td>{{ $item->judul }}</td>
+                                <td>{{ $item->jenis_surat ?? '-' }}</td>
 
                                 <td>
                                     {{ \Carbon\Carbon::parse($item->created_at)->translatedFormat('d F Y') }}
@@ -92,7 +106,6 @@
 
             </div>
 
-            {{-- 🔥 TABEL VERIFIKASI USER --}}
             <div class="bg-white rounded-xl shadow-sm p-4 overflow-x-auto">
 
                 <h2 class="text-lg font-semibold mb-4 text-gray-700">
@@ -106,7 +119,7 @@
                             <th class="py-3">No</th>
                             <th>Nama</th>
                             <th>Tanggal</th>
-                            <th>Status</th>
+                            <th>Status Siswa</th>
                         </tr>
                     </thead>
 

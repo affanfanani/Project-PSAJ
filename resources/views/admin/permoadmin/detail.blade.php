@@ -34,15 +34,13 @@
                         <div class="flex flex-col items-center text-center">
                             <img src="{{ asset('images/profil.jpg') }}" class="w-20 h-20 rounded-lg object-cover mb-3">
 
-                            <h2 class="font-semibold">
-                                {{ $berkas->pengajuan->nama ?? ($berkas->pengajuan->user->nama ?? '-') }}
-                            </h2>
+                            <h2 class="font-semibold">{{ $pengajuan->nama ?? ($pengajuan->user->nama ?? '-') }}</h2>
                             <p class="text-xs text-gray-500">SMKN 10 SURABAYA</p>
                         </div>
 
                         <div class="mt-4 text-sm text-center space-y-1">
-                            <p><span class="text-gray-500">Email</span> : {{ $berkas->pengajuan->user->email ?? '-' }}</p>
-                            <p><span class="text-gray-500">Status</span> : {{ ucfirst($berkas->pengajuan->status) }}</p>
+                            <p><span class="text-gray-500">Email</span> : {{ $pengajuan->user->email ?? '-' }}</p>
+                            <p><span class="text-gray-500">Status</span> : {{ ucfirst($pengajuan->status) }}</p>
                         </div>
 
                     </div>
@@ -53,13 +51,13 @@
                         <!-- STATUS -->
                         <div class="flex justify-between items-center mb-4">
 
-                            @if (in_array($berkas->pengajuan->status, ['pending', 'diproses']))
+                            @if (in_array($pengajuan->status, ['pending', 'diproses']))
                                 <span class="bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full">
                                     DIPROSES
                                 </span>
-                            @elseif ($berkas->pengajuan->status == 'disetujui')
+                            @elseif ($pengajuan->status == 'disetujui')
                                 <span class="bg-green-100 text-green-600 text-xs px-3 py-1 rounded-full">
-                                    DITERIMA
+                                    SELESAI
                                 </span>
                             @else
                                 <span class="bg-red-100 text-red-600 text-xs px-3 py-1 rounded-full">
@@ -68,7 +66,7 @@
                             @endif
 
                             <p class="text-sm text-gray-500">
-                                {{ \Carbon\Carbon::parse($berkas->pengajuan->created_at)->translatedFormat('d F Y') }}
+                                {{ \Carbon\Carbon::parse($pengajuan->created_at)->translatedFormat('d F Y') }}
                             </p>
                         </div>
 
@@ -81,7 +79,7 @@
                         <div class="mb-4">
                             <label class="text-xs text-gray-500">ALASAN PERMOHONAN</label>
                             <div class="bg-gray-100 p-3 rounded-lg text-sm mt-1">
-                                {{ $$berkas->pengajuan->alasan ?? 'Tidak ada keterangan' }}
+                                {{ $pengajuan->alasan ?? 'Tidak ada keterangan' }}
                             </div>
                         </div>
 
@@ -100,8 +98,8 @@
                                         <p class="text-xs text-gray-500">File Upload</p>
                                     </div>
 
-                                    <a href="{{ asset('storage/' . $berkas->path_file) }}"
-                                        class="text-blue-500 text-sm hover:underline" target="_blank">
+                                    <a href="{{ asset('storage/berkas/' . $berkas->nama_file) }}" target="_blank"
+                                        class="text-blue-500 text-sm hover:underline">
                                         Lihat
                                     </a>
 
@@ -112,25 +110,35 @@
 
                         </div>
 
+                        <!-- Catatan Admin -->
+                        <div class="mb-4">
+                            <label class="text-xs text-gray-500">Catatan Admin</label>
+                            <textarea id="catatan_admin_textarea" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm">{{ $pengajuan->catatan_admin }}</textarea>
+                        </div>
+
                         <!-- ACTION -->
                         <div class="flex flex-wrap gap-3">
 
                             <div class="flex gap-2 mt-4">
 
-                                <form action="{{ route('permoadmin.updateStatus', $berkas->pengajuan->id) }}" method="POST"
-                                    class="inline-block">
+                                <form id="approveForm" action="{{ route('permoadmin.updateStatus', $pengajuan->id) }}"
+                                    method="POST" class="inline-block">
                                     @method('PUT')
                                     @csrf
+                                    <input id="catatan_admin_input_approve" type="hidden" name="catatan_admin"
+                                        value="">
                                     <button type="submit"
-                                        class="bg-teal-900 hover:bg-teal-800 text-white px-4 py-2 rounded-lg text-sm">Approve</button>
+                                        class="bg-teal-900 hover:bg-teal-800 text-white px-4 py-2 rounded-lg text-sm">Terima</button>
                                 </form>
 
-                                <form action="{{ route('permoadmin.rejectStatus', $berkas->pengajuan->id) }}" method="POST"
-                                    class="inline-block ml-2">
-                                    @method('DELETE')
+                                <form id="rejectForm" action="{{ route('permoadmin.rejectStatus', $pengajuan->id) }}"
+                                    method="POST" class="inline-block ml-2">
+                                    @method('PUT')
                                     @csrf
+                                    <input id="catatan_admin_input_reject" type="hidden" name="catatan_admin"
+                                        value="">
                                     <button type="submit"
-                                        class="border border-red-500 text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg text-sm">Reject</button>
+                                        class="border border-red-500 text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg text-sm">Tolak</button>
                                 </form>
                             </div>
                         </div>
@@ -151,5 +159,48 @@
         </div>
 
     </div>
+
+    <!-- PREVIEW FILE -->
+    @if ($pengajuan->file_permohonan)
+        <div id="preview" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+            <div class="bg-white p-4 rounded-lg relative max-w-lg w-full">
+
+                {{-- kalau gambar --}}
+                <img src="{{ asset('storage/' . $pengajuan->file_permohonan) }}" class="w-full rounded-lg">
+
+                {{-- tombol close --}}
+                <a href="#" class="absolute top-2 right-2 bg-white px-3 py-1 rounded shadow text-sm">✕</a>
+
+                {{-- download --}}
+                <a href="{{ asset('storage/' . $pengajuan->file_permohonan) }}" target="_blank"
+                    class="block mt-3 text-center text-blue-500 underline text-sm">
+                    Download File
+                </a>
+
+            </div>
+        </div>
+    @endif
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var textarea = document.getElementById('catatan_admin_textarea');
+            var approveForm = document.getElementById('approveForm');
+            var rejectForm = document.getElementById('rejectForm');
+            var hiddenApprove = document.getElementById('catatan_admin_input_approve');
+            var hiddenReject = document.getElementById('catatan_admin_input_reject');
+
+            if (approveForm && textarea && hiddenApprove) {
+                approveForm.addEventListener('submit', function() {
+                    hiddenApprove.value = textarea.value || '';
+                });
+            }
+
+            if (rejectForm && textarea && hiddenReject) {
+                rejectForm.addEventListener('submit', function() {
+                    hiddenReject.value = textarea.value || '';
+                });
+            }
+        });
+    </script>
 
 @endsection

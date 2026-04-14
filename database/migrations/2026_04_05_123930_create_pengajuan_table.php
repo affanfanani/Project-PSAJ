@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('kelas')->nullable();
             $table->string('jenis_surat')->nullable();
             $table->text('alasan')->nullable();
+            $table->string('catatan_admin')->nullable();
 
             // status values - include 'diproses' to match controller
             $table->enum('status', ['pending', 'diproses', 'disetujui', 'ditolak'])->default('pending');

@@ -29,7 +29,7 @@
 
                         <div>
                             <label class="text-xs text-gray-500">Filter menurut Tanggal</label>
-                            <input type="date" name="date" value="{{ request('date') }}"
+                            <input type="date" lang="id" name="date" value="{{ request('date') }}"
                                 class="w-full mt-1 px-3 py-2 border rounded-lg text-sm">
                         </div>
 

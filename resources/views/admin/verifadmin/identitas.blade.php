@@ -50,16 +50,16 @@
             <form action="{{ route('verifadmin.approve', $user->id) }}" method="POST">
                 @method('put')
                 @csrf
-                <button type="submit" class="bg-teal-900 hover:bg-teal-800 text-white px-4 py-2 rounded-lg text-sm">
-                    Approve request
+                <button onclick=" confirm('Verifikasi User');"type="submit" class="bg-teal-900 hover:bg-teal-800 text-white px-4 py-2 rounded-lg text-sm">
+                    Terima 
                 </button>
             </form>
 
             <form action="{{ route('verifadmin.reject', $user->id) }}" method="POST">
                 @method('delete')
                 @csrf
-                <button onclick="return confirm('Are you sure you want to delete this item?');" type="submit" class="border border-red-500 text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg text-sm">
-                    Reject with Feedback
+                <button onclick="return confirm('Hapus User');" type="submit" class="border border-red-500 text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg text-sm">
+                    Tolak Dengan Alasan
                 </button>
             </form>
         </div>

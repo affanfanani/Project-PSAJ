@@ -17,10 +17,11 @@ class Pengajuan extends Model
         'user_id',
         'nama',
         'nisn',
-        'kelas',
+        'email',
         'jenis_surat',
         'alasan',
-        'status'
+        'status',
+        'catatan_admin'
     ];
 
     // 🔥 RELASI KE USER

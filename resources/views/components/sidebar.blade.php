@@ -1,5 +1,6 @@
 @php
-    function navActive($path) {
+    function navActive($path)
+    {
         return request()->is($path)
             ? 'bg-white text-teal-900 font-medium'
             : 'hover:bg-teal-800';
@@ -10,20 +11,17 @@
 
     <input type="checkbox" id="menu-toggle" class="hidden peer">
 
-    <label for="menu-toggle"
-        class="md:hidden fixed top-4 left-4 z-50 bg-teal-900 text-white 
+    <label for="menu-toggle" class="md:hidden fixed top-4 left-4 z-50 bg-teal-900 text-white 
                w-10 h-10 flex items-center justify-center 
                rounded-lg shadow cursor-pointer">
         <ion-icon name="menu-outline"></ion-icon>
     </label>
 
-    <label for="menu-toggle"
-        class="fixed inset-0 bg-black/40 hidden 
+    <label for="menu-toggle" class="fixed inset-0 bg-black/40 hidden 
                peer-checked:block md:hidden z-40 cursor-pointer">
     </label>
 
-    <aside
-        class="fixed top-0 left-0 w-64 h-full bg-teal-900 text-white
+    <aside class="fixed top-0 left-0 w-64 h-full bg-teal-900 text-white
                transform -translate-x-full
                peer-checked:translate-x-0
                md:translate-x-0
@@ -37,20 +35,18 @@
 
             <nav class="mt-4 space-y-2 px-3 text-sm">
 
-                <a href="/dashboard"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('dashboard') }}">
+                <a href="/dashboard" class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('dashboard') }}">
                     <ion-icon name="home-outline"></ion-icon>
                     Dashboard
                 </a>
 
-             <a href="/permohonan"
-    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('permohonan') }}">
-    <ion-icon name="folder-open-outline"></ion-icon>
-    Permohonan Saya
-</a>
+                <a href="/permohonan"
+                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('permohonan') }}">
+                    <ion-icon name="folder-open-outline"></ion-icon>
+                    Permohonan Saya
+                </a>
 
-                <a href="/profile"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('profile') }}">
+                <a href="/profile" class="flex items-center gap-3 px-4 py-2 rounded-lg {{ navActive('profile') }}">
                     <ion-icon name="person-outline"></ion-icon>
                     Profil Saya
                 </a>
@@ -58,17 +54,17 @@
             </nav>
         </div>
 
-        
-       <div class="p-4 border-t border-teal-800">
-    <form action="/logout" method="POST">
-        @csrf
-        <button type="submit"
-            class="w-full flex items-center gap-4 bg-red-500 px-3 py-2 rounded-lg hover:bg-red-500 text-left">
-            <ion-icon name="log-out-outline"></ion-icon>
-            Logout
-        </button>
-    </form>
 
-    <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
-</div>
+        <div class="p-4 border-t border-teal-800">
+            <form action="/logout" method="POST">
+                @csrf
+                <button type="submit"
+                    class="w-full flex items-center  justify-center gap-4 bg-red-500 px-3 py-2 rounded-lg hover:bg-red-500 text-left">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    Keluar
+                </button>
+            </form>
+
+            <p class="text-xs text-center mt-5 opacity-70">@Samuhita Psaj 2026</p>
+        </div>
 </div>

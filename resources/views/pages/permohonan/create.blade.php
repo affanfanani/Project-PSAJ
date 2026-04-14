@@ -8,6 +8,9 @@
 
         @include('components.sidebar')
 
+        
+
+
         <div class="flex-1 p-4 sm:p-6 lg:p-8 lg:ml-64">
 
             <h2 class="text-3xl text-center mb-2 font-semibold text-gray-800">
@@ -66,7 +69,8 @@
 
                     <div class="mt-6">
                         <label class="text-sm text-gray-700">Upload File</label>
-                        <input type="file" name="file_permohonan" class="w-full mt-2 border p-2 rounded" required>
+                        <input type="file" name="file_permohonan"
+                            class=" text-center justify-center w-full mt-2 border p-6 rounded" required>
                     </div>
 
                     <div class="flex justify-end gap-3 mt-6">
